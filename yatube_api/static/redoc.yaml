@@ -844,7 +844,7 @@ paths:
           description: Передан невалидный токен
       tags:
         - api
-components:
+
   schemas:
     Post:
       type: object
@@ -892,7 +892,7 @@ components:
           type: string
           format: date-time
           readOnly: true
-        image:
+        image:components:
           type: string
           format: binary
           nullable: true
