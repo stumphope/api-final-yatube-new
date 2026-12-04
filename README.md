@@ -4,6 +4,17 @@
 
 Yatube API — программный интерфейс социальной сети Yatube. Позволяет создавать публикации, оставлять комментарии, просматривать сообщества и подписываться на других пользователей.
 
+## Использованные технологии
+
+- Python
+- Django
+- Django REST Framework
+- Djoser
+- SimpleJWT
+- SQLite
+- pytest
+
+
 ## Установка
 
 1. Клонируйте репозиторий:
@@ -113,3 +124,7 @@ Content-Type: application/json
 ## Postman-коллекция для проверки API
 
 Файл `API_for_yatube.postman_collection.json` содержит Postman-коллекцию — набор заранее подготовленных запросов для проверки работы API
+
+## Автор
+
+Автор проекта: stumphope (https://github.com/stumphope).
