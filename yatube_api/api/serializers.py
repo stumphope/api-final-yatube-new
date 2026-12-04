@@ -1,6 +1,7 @@
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
 from rest_framework.relations import SlugRelatedField
+from rest_framework.validators import UniqueTogetherValidator
 
 from posts.models import Comment, Follow, Group, Post
 
@@ -40,7 +41,8 @@ class GroupSerializer(serializers.ModelSerializer):
 class FollowSerializer(serializers.ModelSerializer):
     user = SlugRelatedField(
         slug_field='username',
-        read_only=True
+        read_only=True,
+        default=serializers.CurrentUserDefault()
     )
     following = SlugRelatedField(
         slug_field='username',
@@ -50,22 +52,19 @@ class FollowSerializer(serializers.ModelSerializer):
     class Meta:
         model = Follow
         fields = '__all__'
+        validators = [
+            UniqueTogetherValidator(
+                queryset=Follow.objects.all(),
+                fields=('user', 'following')
+            )
+        ]
 
     def validate_following(self, following):
         request = self.context.get('request')
 
-        if request:
-            if request.user == following:
-                raise serializers.ValidationError(
-                    'Нельзя подписаться на самого себя!'
-                )
-
-            if Follow.objects.filter(
-                user=request.user,
-                following=following
-            ).exists():
-                raise serializers.ValidationError(
-                    'Вы уже подписаны на этого пользователя!'
-                )
+        if request and request.user == following:
+            raise serializers.ValidationError(
+                'Нельзя подписаться на самого себя!'
+            )
 
         return following

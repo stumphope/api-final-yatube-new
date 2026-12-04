@@ -1,4 +1,3 @@
-
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
@@ -13,30 +12,13 @@ router = DefaultRouter()
 router.register('posts', PostViewSet)
 router.register('groups', GroupViewSet)
 router.register('follow', FollowViewSet, basename='follow')
-
-comment_list = CommentViewSet.as_view({
-    'get': 'list',
-    'post': 'create',
-})
-
-comment_detail = CommentViewSet.as_view({
-    'get': 'retrieve',
-    'put': 'update',
-    'patch': 'partial_update',
-    'delete': 'destroy',
-})
+router.register(
+    r'posts/(?P<post_id>\d+)/comments',
+    CommentViewSet,
+    basename='comments'
+)
 
 urlpatterns = [
     path('v1/', include(router.urls)),
-    path(
-        'v1/posts/<int:post_id>/comments/',
-        comment_list,
-        name='comment-list',
-    ),
-    path(
-        'v1/posts/<int:post_id>/comments/<int:pk>/',
-        comment_detail,
-        name='comment-detail',
-    ),
     path('v1/', include('djoser.urls.jwt')),
 ]
